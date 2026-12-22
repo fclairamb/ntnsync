@@ -36,6 +36,7 @@ NTN_COMMIT=true ./ntnsync sync                  # Process queue, commit
 - `NTN_COMMIT=true` - Enable automatic git commit after changes
 - `NTN_COMMIT_PERIOD=1m` - Commit periodically during sync (e.g., every 1 minute)
 - `NTN_PUSH=true/false` - Push to remote (defaults to true when `NTN_GIT_URL` is set)
+- `NTN_COMPACT_THRESHOLD=50` - Replace the local clone with a fresh one after a push once its volume is used above this % (`0` disables)
 - `NTN_QUEUE_BRANCH=queue` - Commit `.notion-sync/queue` to a separate branch (ids/state/content stay on the main branch); auto-created if missing
 
 **Logging environment variables**:

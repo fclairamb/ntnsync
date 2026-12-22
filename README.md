@@ -266,6 +266,7 @@ See [deployment docs](website/docs/deployment.md) for the full setup including S
 | `NTN_GIT_USER` | `ntnsync` | Git commit author name |
 | `NTN_GIT_EMAIL` | `ntnsync@localhost` | Git commit author email |
 | `NTN_GIT_DEPTH` | `1` | Shallow clone/fetch depth. `1` keeps only the latest commit (default); `0` fetches full history |
+| `NTN_COMPACT_THRESHOLD` | `50` | Disk usage (% of the volume) above which the local clone is replaced by a fresh one after a push. `0` disables it |
 
 ### Performance
 

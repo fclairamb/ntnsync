@@ -36,6 +36,11 @@ const (
 // set NTN_GIT_DEPTH=0 to opt out and use full history.
 const defaultGitDepth = 1
 
+// defaultCompactThreshold is the default NTN_COMPACT_THRESHOLD: the local
+// clone is replaced by a fresh one once its volume is half full, which leaves
+// room for the fresh clone next to the old one during the swap.
+const defaultCompactThreshold = 50.0
+
 // StorageMode defines the storage mode for git operations.
 type StorageMode string
 
@@ -70,6 +75,10 @@ type RemoteConfig struct {
 	CommitPeriod time.Duration // Periodic commit interval during sync (NTN_COMMIT_PERIOD)
 	Push         *bool         // Push to remote after commits (NTN_PUSH), nil means auto-detect
 	Depth        int           // Shallow clone/fetch depth (NTN_GIT_DEPTH), 0 = full history
+	// CompactThreshold is the disk usage, in percent of the volume holding the
+	// clone, above which the clone is replaced by a fresh one
+	// (NTN_COMPACT_THRESHOLD). 0 disables compaction.
+	CompactThreshold float64
 }
 
 // LoadRemoteConfigFromEnv loads remote configuration from environment variables.
@@ -83,6 +92,8 @@ func LoadRemoteConfigFromEnv() *RemoteConfig {
 		User:        os.Getenv("NTN_GIT_USER"),
 		Email:       os.Getenv("NTN_GIT_EMAIL"),
 		Depth:       parseDepthEnv(os.Getenv("NTN_GIT_DEPTH")),
+
+		CompactThreshold: parseCompactThresholdEnv(os.Getenv("NTN_COMPACT_THRESHOLD")),
 	}
 
 	// Apply defaults
@@ -132,6 +143,29 @@ func LoadRemoteConfigFromEnv() *RemoteConfig {
 func parseBoolEnv(val string) bool {
 	val = strings.ToLower(val)
 	return val == "true" || val == "1" || val == "yes"
+}
+
+// parseCompactThresholdEnv parses the NTN_COMPACT_THRESHOLD environment
+// variable value, a percentage. An unset or malformed value, or one outside
+// [0, 100], falls back to defaultCompactThreshold. "0" disables compaction.
+func parseCompactThresholdEnv(val string) float64 {
+	if val == "" {
+		return defaultCompactThreshold
+	}
+	t, err := strconv.ParseFloat(strings.TrimSuffix(strings.TrimSpace(val), "%"), 64)
+	if err != nil || t < 0 || t > 100 {
+		return defaultCompactThreshold
+	}
+	return t
+}
+
+// GetCompactThreshold returns the compaction threshold in percent, 0 when
+// compaction is disabled or c is nil.
+func (c *RemoteConfig) GetCompactThreshold() float64 {
+	if c == nil {
+		return 0
+	}
+	return c.CompactThreshold
 }
 
 // parseDepthEnv parses the NTN_GIT_DEPTH environment variable value.

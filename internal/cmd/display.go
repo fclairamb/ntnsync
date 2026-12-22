@@ -383,6 +383,7 @@ func commitAndPush(
 		if err := storeInst.Push(ctx); err != nil {
 			return fmt.Errorf("push to remote: %w", err)
 		}
+		store.MaybeCompact(ctx, storeInst)
 	}
 
 	return nil

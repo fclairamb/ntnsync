@@ -45,6 +45,11 @@ type LocalStore struct {
 	logger                *slog.Logger
 	remoteConfig          *RemoteConfig
 	createBranchIfMissing bool
+
+	// diskUsage measures how full the volume holding a path is, in percent.
+	// Overridden in tests.
+	diskUsage          func(path string) (float64, error)
+	lastCompactAttempt time.Time
 }
 
 // LocalStoreOption configures LocalStore.
@@ -76,13 +81,20 @@ func WithCreateBranchIfMissing() LocalStoreOption {
 // NewLocalStore creates a new local store at the given path.
 func NewLocalStore(path string, opts ...LocalStoreOption) (*LocalStore, error) {
 	store := &LocalStore{
-		rootPath: path,
-		logger:   slog.Default(),
+		rootPath:  path,
+		logger:    slog.Default(),
+		diskUsage: diskUsagePercent,
 	}
 
 	// Apply options first to get remote config
 	for _, opt := range opts {
 		opt(store)
+	}
+
+	// A compaction interrupted by a restart leaves its work directories
+	// behind; they would otherwise hold a full extra clone forever.
+	if err := removeCompactLeftovers(filepath.Clean(path)); err != nil {
+		store.logger.Warn("failed to clean compaction leftovers", "error", err)
 	}
 
 	// Initialize repository (clone from remote or init locally)
