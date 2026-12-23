@@ -158,6 +158,7 @@ func (w *SyncWorker) commitAndPush(ctx context.Context, reason string) error {
 		if err := w.pushWithRetry(ctx); err != nil {
 			return fmt.Errorf("push to remote: %w", err)
 		}
+		store.MaybeCompact(ctx, w.store)
 	}
 
 	return nil

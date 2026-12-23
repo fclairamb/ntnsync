@@ -921,6 +921,8 @@ func createStore(cmd *cli.Command) (store.Store, *store.RemoteConfig, error) {
 			CommitPeriod: remoteConfig.CommitPeriod,
 			Push:         remoteConfig.Push,
 			Depth:        remoteConfig.Depth,
+
+			CompactThreshold: remoteConfig.CompactThreshold,
 		}
 
 		queueStore, err := store.NewLocalStore(queuePath,

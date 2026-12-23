@@ -82,6 +82,19 @@ func (s *SplitStore) Push(ctx context.Context) error {
 	return nil
 }
 
+// CompactIfNeeded compacts both stores when they support it.
+func (s *SplitStore) CompactIfNeeded(ctx context.Context) error {
+	var errs []error
+	for _, st := range []RemoteStore{s.contentStore, s.queueStore} {
+		if c, ok := st.(Compacter); ok {
+			if err := c.CompactIfNeeded(ctx); err != nil {
+				errs = append(errs, err)
+			}
+		}
+	}
+	return errors.Join(errs...)
+}
+
 // Lock acquires locks on both stores (content first).
 func (s *SplitStore) Lock() {
 	s.contentStore.Lock()

@@ -364,6 +364,9 @@ ntnsync remote test
 | `NTN_GIT_EMAIL` | Git commit author email (default: `ntnsync@localhost`) |
 | `NTN_STORAGE` | Storage mode: `local` or `remote` (auto-detected from `NTN_GIT_URL`) |
 | `NTN_GIT_DEPTH` | Shallow clone/fetch depth (default: `1`). `0` fetches full history |
+| `NTN_COMPACT_THRESHOLD` | Disk usage, in % of the volume, above which the local clone is replaced by a fresh one after a push (default: `50`). `0` disables it |
+
+**`NTN_COMPACT_THRESHOLD`**: go-git never packs nor prunes, so the local clone only grows with every periodic commit and pull. After a successful push, if the volume holding the clone is used above this percentage, ntnsync clones the remote next to the store (`<dir>.compact`), swaps it in and deletes the old clone. It only does so when everything is pushed and the working tree is clean, at most once an hour, and not when the store directory is itself a mount point (mount its parent instead). The fresh clone needs room next to the old one, hence the 50% default.
 
 **`NTN_GIT_DEPTH`**: Controls how much git history is cloned and kept in sync.
 - `1` (default): Shallow clone/fetch — only the latest commit. ntnsync never
