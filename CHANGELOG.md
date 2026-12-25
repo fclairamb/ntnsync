@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.11.0](https://github.com/fclairamb/ntnsync/compare/v0.10.3...v0.11.0) (2026-12-25)
+
+
+### Features
+
+* **store:** compact the local clone when its volume fills up ([#205](https://github.com/fclairamb/ntnsync/issues/205)) ([915479c](https://github.com/fclairamb/ntnsync/commit/915479c111b2917b457540c7fb6af4a027c305b6))
+
+
+### Bug Fixes
+
+* **deps:** update module github.com/go-git/go-git/v5 to v5.19.5 ([#209](https://github.com/fclairamb/ntnsync/issues/209)) ([96fad03](https://github.com/fclairamb/ntnsync/commit/96fad0380d2d6ba64085b6d5e4fbd6caa9f61ed5))
+* **deps:** update module github.com/urfave/cli/v3 to v3.16.2 ([#214](https://github.com/fclairamb/ntnsync/issues/214)) ([3b354ab](https://github.com/fclairamb/ntnsync/commit/3b354ab6a7b03f773c118d7115b714fee2b618d8))
+* **deps:** update module golang.org/x/text to v0.45.0 ([#215](https://github.com/fclairamb/ntnsync/issues/215)) ([41f3bdb](https://github.com/fclairamb/ntnsync/commit/41f3bdb3fb0919aaf12b0d49cc73f502220246f1))
+
 ## [0.10.3](https://github.com/fclairamb/ntnsync/compare/v0.10.2...v0.10.3) (2026-11-15)
 
 
