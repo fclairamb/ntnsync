@@ -6,7 +6,7 @@ require (
 	github.com/go-git/go-git/v5 v5.19.5
 	github.com/knadh/koanf/providers/env/v2 v2.0.2
 	github.com/knadh/koanf/v2 v2.4.1
-	github.com/urfave/cli/v3 v3.14.0
+	github.com/urfave/cli/v3 v3.16.3
 	golang.org/x/text v0.45.0
 	golang.org/x/time v0.16.0
 )
